@@ -10,7 +10,7 @@ import java.util.UUID;
 
 /**
  * Service layer for handling Flight Bookings.
- *
+ * <p>
  * Responsibilities:
  * - Validate flight seat availability.
  * - Orchestrate flight seat reservation + payment.
@@ -43,19 +43,19 @@ public class BookingService {
      *
      * @param req BookingRequest DTO containing userId and flightId.
      * @return Persisted Booking with CONFIRMED status and generated PNR if successful.
-     *
+     * <p>
      * Business Flow:
-     *  1. Fetch flight (must exist).
-     *  2. Validate seat availability.
-     *  3. Create Booking with status = PENDING.
-     *  4. Reserve seat in flight inventory.
-     *  5. Call Payment Service to charge user.
-     *  6. If payment fails → cancel booking + release seat (compensation).
-     *  7. If payment succeeds → confirm booking + generate PNR.
-     *
+     * 1. Fetch flight (must exist).
+     * 2. Validate seat availability.
+     * 3. Create Booking with status = PENDING.
+     * 4. Reserve seat in flight inventory.
+     * 5. Call Payment Service to charge user.
+     * 6. If payment fails → cancel booking + release seat (compensation).
+     * 7. If payment succeeds → confirm booking + generate PNR.
+     * <p>
      * Transactional Notes:
-     *  - @Transactional ensures all DB operations (Booking + Flight updates)
-     *    are committed together, or rolled back on exceptions.
+     * - @Transactional ensures all DB operations (Booking + Flight updates)
+     * are committed together, or rolled back on exceptions.
      */
     @Transactional
     public Booking createBooking(BookingRequest req) {

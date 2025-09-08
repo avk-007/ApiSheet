@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 /**
  * Service layer for managing hospital/doctor appointments.
- *
+ * <p>
  * Responsibilities:
  * - Business validations (time window, conflict rules).
  * - Orchestration between repository and business rules.
@@ -30,15 +30,15 @@ public class AppointmentService {
      *
      * @param request Appointment entity containing doctor, patient, time info
      * @return Persisted Appointment (with DB-generated ID, timestamps, etc.)
-     *
+     * <p>
      * Business Rules:
-     *  1. Appointment must be between 9 AM and 6 PM.
-     *  2. Doctor cannot have overlapping/conflicting appointments.
-     *  3. If validations pass, appointment is saved in DB.
-     *
+     * 1. Appointment must be between 9 AM and 6 PM.
+     * 2. Doctor cannot have overlapping/conflicting appointments.
+     * 3. If validations pass, appointment is saved in DB.
+     * <p>
      * Transactional Notes:
-     *  - @Transactional ensures all DB operations inside this method
-     *    are executed atomically (commit/rollback together).
+     * - @Transactional ensures all DB operations inside this method
+     * are executed atomically (commit/rollback together).
      */
     @Transactional
     public Appointment bookAppointment(Appointment request) {

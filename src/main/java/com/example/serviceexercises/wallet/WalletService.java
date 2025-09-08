@@ -28,13 +28,13 @@ public class WalletService {
 
     /**
      * Perform a money transfer between two wallets.
-     *
+     * <p>
      * Flow:
-     *  1. Load source and target wallets (fail if not found).
-     *  2. Validate sufficient balance in source wallet.
-     *  3. Debit source, credit target.
-     *  4. Save both wallet states.
-     *  5. Return transfer result.
+     * 1. Load source and target wallets (fail if not found).
+     * 2. Validate sufficient balance in source wallet.
+     * 3. Debit source, credit target.
+     * 4. Save both wallet states.
+     * 5. Return transfer result.
      *
      * @param req TransferRequest containing source, target, and amount
      * @return TransferResponse with result status and updated balances

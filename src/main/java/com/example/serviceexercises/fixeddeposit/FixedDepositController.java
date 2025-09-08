@@ -13,7 +13,7 @@ import java.time.temporal.ChronoUnit;
 
 /**
  * REST Controller for Fixed Deposit (FD) operations.
- *
+ * <p>
  * Responsibilities:
  * - Expose HTTP endpoints for FD maturity calculation.
  * - Delegate business rules (currently implemented inline).
@@ -25,13 +25,13 @@ public class FixedDepositController {
 
     /**
      * POST endpoint to calculate FD maturity.
-     *
+     * <p>
      * Business rules:
-     *  - Interest rate depends on FD duration:
-     *      < 1 year   → 5%
-     *      1–3 years  → 6%
-     *      > 3 years  → 7%
-     *  - Early withdrawal incurs 1% penalty on principal.
+     * - Interest rate depends on FD duration:
+     * < 1 year   → 5%
+     * 1–3 years  → 6%
+     * > 3 years  → 7%
+     * - Early withdrawal incurs 1% penalty on principal.
      *
      * @param req JSON request body containing principal, startDate, endDate, earlyWithdrawal
      * @return ApiResponse containing maturity amount and applied interest rate

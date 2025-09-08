@@ -9,9 +9,9 @@ import java.math.RoundingMode;
  * EmiService encapsulates the business logic for EMI calculation.
  * Formula: EMI = [P * r * (1+r)^n] / [(1+r)^n - 1]
  * Where:
- *  P = Principal loan amount
- *  r = Monthly interest rate (annual rate / 12 / 100)
- *  n = Tenure in months
+ * P = Principal loan amount
+ * r = Monthly interest rate (annual rate / 12 / 100)
+ * n = Tenure in months
  */
 @Service
 public class EmiService {
@@ -51,6 +51,7 @@ public class EmiService {
     /**
      * DTO-like inner class representing the EMI calculation result.
      */
+
     public static class EmiResult {
         private final BigDecimal monthlyEmi;     // Fixed monthly installment
         private final BigDecimal totalInterest;  // Total interest paid over loan tenure

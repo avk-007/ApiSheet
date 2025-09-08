@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 
 /**
  * Service layer for handling Cart Checkout operations.
- *
+ * <p>
  * Responsibilities:
  * - Validate stock availability for all cart items.
  * - Calculate subtotal, tax, and apply discount.
@@ -38,19 +38,19 @@ public class CheckoutService {
      *
      * @param req CheckoutRequest containing items and optional coupon.
      * @return CheckoutResult summary (subtotal, tax, discount, final amount).
-     *
+     * <p>
      * Business Flow:
-     *  1. Validate all products exist and have enough stock.
-     *  2. Calculate subtotal (price * qty) for each product.
-     *  3. Calculate tax per category (strategy pattern in TaxCalculator).
-     *  4. Deduct purchased quantity from product stock.
-     *  5. Apply coupon discount if provided.
-     *  6. Return final aggregated result.
-     *
+     * 1. Validate all products exist and have enough stock.
+     * 2. Calculate subtotal (price * qty) for each product.
+     * 3. Calculate tax per category (strategy pattern in TaxCalculator).
+     * 4. Deduct purchased quantity from product stock.
+     * 5. Apply coupon discount if provided.
+     * 6. Return final aggregated result.
+     * <p>
      * Transactional Notes:
      * - @Transactional ensures:
-     *    → Stock update + checkout calculations are atomic.
-     *    → If an exception occurs (e.g., stock issue), entire transaction rolls back.
+     * → Stock update + checkout calculations are atomic.
+     * → If an exception occurs (e.g., stock issue), entire transaction rolls back.
      */
     @Transactional
     public CheckoutResult checkout(CheckoutRequest req) {

@@ -6,10 +6,10 @@ import java.util.Optional;
 
 /**
  * ShipmentService:
- *  - Provides tracking information for shipments.
- *  - Uses local repository cache first.
- *  - Simulates external courier API calls with retry logic.
- *  - Falls back to default "temporarily unavailable" if API fails after retries.
+ * - Provides tracking information for shipments.
+ * - Uses local repository cache first.
+ * - Simulates external courier API calls with retry logic.
+ * - Falls back to default "temporarily unavailable" if API fails after retries.
  */
 @Service
 public class ShipmentService {
@@ -24,12 +24,12 @@ public class ShipmentService {
 
     /**
      * Track a shipment by its tracking ID.
-     *
+     * <p>
      * Flow:
-     *  1. First check local repository cache.
-     *  2. If not found, attempt simulated external API calls (up to 3 retries).
-     *  3. If API succeeds, persist new shipment info and return it.
-     *  4. If all retries fail, return a default "temporarily unavailable" response.
+     * 1. First check local repository cache.
+     * 2. If not found, attempt simulated external API calls (up to 3 retries).
+     * 3. If API succeeds, persist new shipment info and return it.
+     * 4. If all retries fail, return a default "temporarily unavailable" response.
      *
      * @param trackingId The shipment tracking ID
      * @return TrackingInfo containing status and location

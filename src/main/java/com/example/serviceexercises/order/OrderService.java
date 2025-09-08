@@ -11,11 +11,11 @@ import java.math.BigDecimal;
 
 /**
  * OrderService:
- *  - Validates stock availability for a product
- *  - Calculates total price (including discount logic)
- *  - Deducts stock if order succeeds
- *  - Persists order entity
- *  - Returns OrderResponse DTO
+ * - Validates stock availability for a product
+ * - Calculates total price (including discount logic)
+ * - Deducts stock if order succeeds
+ * - Persists order entity
+ * - Returns OrderResponse DTO
  */
 @Service
 public class OrderService {
@@ -44,13 +44,13 @@ public class OrderService {
      *
      * @param req DTO containing userId, productId, quantity
      * @return OrderResponse DTO with orderId and final price
-     *
+     * <p>
      * Business Rules:
-     *  1. Product must exist in DB.
-     *  2. Requested quantity must not exceed stock.
-     *  3. Total price = product price × quantity.
-     *  4. Apply user-specific discount.
-     *  5. Deduct stock and persist changes atomically.
+     * 1. Product must exist in DB.
+     * 2. Requested quantity must not exceed stock.
+     * 3. Total price = product price × quantity.
+     * 4. Apply user-specific discount.
+     * 5. Deduct stock and persist changes atomically.
      */
     @Transactional
     public OrderResponse placeOrder(OrderRequest req) {

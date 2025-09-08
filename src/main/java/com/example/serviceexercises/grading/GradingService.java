@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * Service layer for Student Grading logic.
- *
+ * <p>
  * Responsibilities:
  * - Compute average score from multiple subjects.
  * - Assign grade based on thresholds.
@@ -21,17 +21,17 @@ public class GradingService {
      *
      * @param req GradingRequest containing scores, attendance, and cheating flag.
      * @return GradingResult with final grade and remarks.
-     *
+     * <p>
      * Business Rules:
-     *  1. If student cheated → automatic Fail ("F").
-     *  2. Else → calculate average score:
-     *       - ≥ 90 → A
-     *       - ≥ 75 → B
-     *       - ≥ 50 → C
-     *       - Else → F
-     *  3. Attendance Adjustment:
-     *       - If attendance < 75%, downgrade grade by one level
-     *         (A → B, B → C, C → F).
+     * 1. If student cheated → automatic Fail ("F").
+     * 2. Else → calculate average score:
+     * - ≥ 90 → A
+     * - ≥ 75 → B
+     * - ≥ 50 → C
+     * - Else → F
+     * 3. Attendance Adjustment:
+     * - If attendance < 75%, downgrade grade by one level
+     * (A → B, B → C, C → F).
      */
     public GradingResult calculateGrade(GradingRequest req) {
 
